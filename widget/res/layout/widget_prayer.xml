@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="#CC101830"
+    android:layoutDirection="rtl">
+    <TextView android:id="@+id/title" style="@style/PW" android:textStyle="bold" android:text="اوقات شرعی" />
+    <TextView android:id="@+id/fajr" style="@style/PW" />
+    <TextView android:id="@+id/sunrise" style="@style/PW" />
+    <TextView android:id="@+id/zuhr" style="@style/PW" />
+    <TextView android:id="@+id/maghrib" style="@style/PW" />
+    <TextView android:id="@+id/isha" style="@style/PW" />
+    <TextView android:id="@+id/midnight" style="@style/PW" />
+</LinearLayout>
