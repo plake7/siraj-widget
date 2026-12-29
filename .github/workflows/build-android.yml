@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v4
       - name: Build APK
         working-directory: android
         run: |
