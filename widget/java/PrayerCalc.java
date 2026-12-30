@@ -99,6 +99,7 @@ public final class PrayerCalc {
     }
 
     private static double at(int k7, double cotN, double tr, double sunset, double maghrib, double lat, double lon) {
+        if (k7 <= 0) return tr;
         double target = cotN + k7 / 7.0;
         double al = Math.atan(1.0 / target) * R2D;
         List<Cross> cs = crossings(al, tr, sunset, lat, lon);
@@ -143,7 +144,7 @@ public final class PrayerCalc {
         if (ba <= 0.5) return null;
         double cotN = 1.0 / Math.tan(ba * D2R);
 
-        double z1 = at(2, cotN, tr, sunset, maghrib, lat, lon);
+        double z1 = at(0, cotN, tr, sunset, maghrib, lat, lon);
         double z2 = Math.max(z1, at(4, cotN, tr, sunset, maghrib, lat, lon));
         double a2 = Math.max(z2, at(8, cotN, tr, sunset, maghrib, lat, lon));
         double len = nightEnd - sunset;

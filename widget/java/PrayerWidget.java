@@ -112,6 +112,13 @@ public class PrayerWidget extends AppWidgetProvider {
                 v.setTextColor(TB[i], curB ? Color.WHITE : Color.parseColor("#FBBF6A"));
                 v.setInt(ROW[i], "setBackgroundResource",
                         (curA || curB) ? R.drawable.widget_row_cur : R.drawable.widget_row);
+                if (i == 3) {
+                    v.setTextColor(TA[i], Color.WHITE);
+                    v.setTextColor(TB[i], Color.parseColor("#2B1A00"));
+                    v.setInt(ROW[i], "setBackgroundResource", R.drawable.widget_row);
+                    v.setInt(R.id.bar4, "setBackgroundResource",
+                            (curA || curB) ? R.drawable.widget_row_mg_cur : R.drawable.widget_row_mg);
+                }
             }
         }
         String[] du = nextDua(now);
