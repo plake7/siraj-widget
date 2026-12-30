@@ -16,6 +16,10 @@ jobs:
         run: npx cap add android
       - name: Add widget files
         run: python3 tools/patch.py
+      - name: Copy widget drawables
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp widget/res/drawable/*.xml android/app/src/main/res/drawable/
       - name: Make icon
         run: pip install pillow numpy && python3 tools/make_icon.py
       - name: Generate app icons
