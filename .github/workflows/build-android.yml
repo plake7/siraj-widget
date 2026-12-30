@@ -22,6 +22,8 @@ jobs:
           cp widget/res/drawable/*.xml android/app/src/main/res/drawable/
       - name: Generate app icons
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a0e2c' --iconBackgroundColorDark '#0a0e2c'
+      - name: Force icon
+        run: pip install pillow && python3 tools/force_icon.py
       - name: Sync Capacitor
         run: npx cap sync android
       - uses: actions/setup-java@v4
