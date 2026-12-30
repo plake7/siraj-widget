@@ -16,8 +16,10 @@ jobs:
         run: npx cap add android
       - name: Add widget files
         run: python3 tools/patch.py
+      - name: Make icon
+        run: pip install pillow numpy && python3 tools/make_icon.py
       - name: Generate app icons
-        run: npx @capacitor/assets generate --android
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a0e2c' --iconBackgroundColorDark '#0a0e2c'
       - name: Sync Capacitor
         run: npx cap sync android
       - uses: actions/setup-java@v4

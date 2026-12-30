@@ -13,7 +13,7 @@ public final class PrayerCalc {
 
     public static final class Times {
         public double fajr, fajrEnd, sunrise, zuhr, z1, z2, a2, zuhrEnd;
-        public double sunset, maghrib, isha, third1, midnight;
+        public double sunset, maghrib, isha, third1, midnight, nextRise, nextFajr;
     }
 
     private static final class Cross {
@@ -123,7 +123,9 @@ public final class PrayerCalc {
         double fajr = cFajr.jd, maghrib = cMaghrib.jd, nextDawn = cNext.jd;
         double isha = cIsha != null ? cIsha.jd : maghrib;
 
-        double mid = sunset + (nextDawn - sunset) / 2;
+        Cross cNR = firstRising(crossings(-0.833, sunset, sunset + 1, lat, lon));
+        double nightEnd = cNR != null ? cNR.jd : nextDawn;
+        double mid = sunset + (nightEnd - sunset) / 2;
         double approx = (sunrise + sunset) / 2;
         double best = approx, ba = -99.0;
         for (int k = -60; k <= 60; k++) {
@@ -143,12 +145,12 @@ public final class PrayerCalc {
 
         double z1 = at(2, cotN, tr, sunset, maghrib, lat, lon);
         double z2 = Math.max(z1, at(4, cotN, tr, sunset, maghrib, lat, lon));
-        double a2 = Math.max(z1, at(6, cotN, tr, sunset, maghrib, lat, lon));
-        double len = nextDawn - sunset;
+        double a2 = Math.max(z2, at(8, cotN, tr, sunset, maghrib, lat, lon));
+        double len = nightEnd - sunset;
 
         Times t = new Times();
         t.fajr = fajr;
-        t.fajrEnd = Math.min(sunrise, Math.max(fajr, sunrise - fajrBeforeMin / 1440.0));
+        t.fajrEnd = Math.min(sunrise, fajr + fajrBeforeMin / 1440.0);
         t.sunrise = sunrise;
         t.zuhr = tr;
         t.z1 = z1; t.z2 = z2; t.a2 = a2;
@@ -156,6 +158,8 @@ public final class PrayerCalc {
         t.sunset = sunset; t.maghrib = maghrib; t.isha = isha;
         t.third1 = sunset + len / 3;
         t.midnight = mid;
+        t.nextRise = nightEnd;
+        t.nextFajr = nextDawn;
         return t;
     }
 
