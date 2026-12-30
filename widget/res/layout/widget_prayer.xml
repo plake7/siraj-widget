@@ -74,4 +74,7 @@
         <TextView android:id="@+id/dua_time" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textSize="12sp" android:textColor="#FFD27A" android:gravity="center" />
     </LinearLayout>
+    <TextView android:id="@+id/dedic" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginTop="4dp" android:text="تقدیم به همسر عزیز مومنه عفیفه و مهربانم خانم سلمانی"
+        android:textSize="9sp" android:textStyle="italic" android:textColor="#33C9D0FF" android:gravity="center_horizontal|bottom" android:maxLines="2" />
 </LinearLayout>

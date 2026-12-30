@@ -20,8 +20,6 @@ jobs:
         run: |
           mkdir -p android/app/src/main/res/drawable
           cp widget/res/drawable/*.xml android/app/src/main/res/drawable/
-      - name: Make icon
-        run: pip install pillow numpy && python3 tools/make_icon.py
       - name: Generate app icons
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#0a0e2c' --iconBackgroundColorDark '#0a0e2c'
       - name: Sync Capacitor
