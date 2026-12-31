@@ -32,6 +32,7 @@ public class PrayerWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
+        AlertReceiver.schedule(ctx);
         for (int id : ids) {
             mgr.updateAppWidget(id, build(ctx));
         }
@@ -42,6 +43,18 @@ public class PrayerWidget extends AppWidgetProvider {
         c.add(Calendar.DAY_OF_MONTH, off);
         return PrayerCalc.compute(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1,
                 c.get(Calendar.DAY_OF_MONTH), LAT, LON, FAJR_MIN, ASR_MIN);
+    }
+
+    static double[][] rowsFor(int off) {
+        PrayerCalc.Times t = day(off);
+        if (t == null) return null;
+        double ext = Math.max(t.sunset + (t.nextRise - t.sunset) / 4, t.isha);
+        return new double[][]{
+            {t.fajr, t.fajrEnd, t.fajrEnd, t.sunrise},
+            {t.z1, t.z2, t.z2, t.zuhrEnd},
+            {t.z2, t.a2, t.a2, t.maghrib},
+            {t.maghrib, t.isha, t.isha, ext},
+            {t.isha, t.third1, t.third1, t.midnight}};
     }
 
     private static String fa(String s) {

@@ -16,4 +16,9 @@ if 'PrayerWidget' not in s:
     rec = open(os.path.join(SRC, 'receiver.xml'), encoding='utf-8').read()
     s = s.replace('</application>', rec + '\n    </application>', 1)
     open(mf, 'w', encoding='utf-8').write(s)
+s = open(mf, encoding='utf-8').read()
+if 'RECEIVE_BOOT_COMPLETED' not in s:
+    perms = open(os.path.join(SRC, 'perms.xml'), encoding='utf-8').read()
+    s = s.replace('<application', perms + '\n    <application', 1)
+    open(mf, 'w', encoding='utf-8').write(s)
 print('widget files added')
