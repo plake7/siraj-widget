@@ -5,7 +5,7 @@ JAVA = os.path.join(APP, 'java', 'com', 'siraj', 'app')
 os.makedirs(JAVA, exist_ok=True)
 for f in os.listdir(os.path.join(SRC, 'java')):
     shutil.copy(os.path.join(SRC, 'java', f), JAVA)
-for sub in ('layout', 'xml', 'values'):
+for sub in ('layout', 'xml', 'values', 'raw'):
     dst = os.path.join(APP, 'res', sub)
     os.makedirs(dst, exist_ok=True)
     for f in os.listdir(os.path.join(SRC, 'res', sub)):
