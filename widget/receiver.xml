@@ -11,3 +11,4 @@
                 <action android:name="com.siraj.app.ALERT" />
             </intent-filter>
         </receiver>
+        <activity android:name="com.siraj.app.SettingsActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.Light" />

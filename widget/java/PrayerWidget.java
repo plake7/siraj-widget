@@ -144,6 +144,8 @@ public class PrayerWidget extends AppWidgetProvider {
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             v.setOnClickPendingIntent(R.id.root, pi);
         }
+        v.setOnClickPendingIntent(R.id.title, PendingIntent.getActivity(ctx, 1,
+                new Intent(ctx, SettingsActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         return v;
     }
 }
