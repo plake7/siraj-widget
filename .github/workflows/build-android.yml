@@ -44,6 +44,7 @@ jobs:
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           echo "$KS_B64" | base64 -d > siraj.jks
+          keytool -list -keystore siraj.jks -storepass "$KS_PASS" | head -n 5
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -p -f 4 "$APK" aligned.apk
